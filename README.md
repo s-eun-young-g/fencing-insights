@@ -17,18 +17,43 @@ answers questions like:
 
 ## Showcase
 
-Example report for **Gabriel Guerra** (Metro Tacoma Fencing Club) — generated with
-`fencestats analyze "Gabriel Guerra" --anonymize`. Full report:
+A real report for **Gabriel Guerra** (Metro Tacoma Fencing Club) across **1,468 career
+bouts** — generated with `fencestats analyze "Gabriel Guerra" --anonymize`. Full report:
 [`examples/gabriel-guerra.md`](examples/gabriel-guerra.md).
 
-> Across **1,468 bouts** (career win rate **74%**):
-> - **Clutch:** 63% in one-touch bouts.
-> - **Pools:** 743–237 (76%), undefeated in 32% of pools, longest win streak **26**.
-> - **Seed:** finishes above seed 40% of events; upset as a DE favorite only **17%** of the time.
-> - **Expectation:** 981 wins vs 952.6 expected — **overperforming by ~28 bouts**.
-> - **Best season:** 2023–2024 at 82%.
+![Win rate by season](examples/win-rate-by-season.png)
 
-*(Opponents are shown as `Fencer NN` — see `--anonymize` below.)*
+**Clutch — bouts decided by a single touch** · *63% (125–72), vs 74% overall*
+
+| Situation | Bouts | W-L | Win% |
+| --- | --- | --- | --- |
+| All one-touch | 197 | 125-72 | 63% |
+| One-touch in pools | 156 | 102-54 | 65% |
+| One-touch in DEs | 41 | 23-18 | 56% |
+
+**Direct-elimination upsets** · *upset as a favorite only 17%; pulls the upset 38% as the underdog*
+
+| Scenario | Count | Of | Rate |
+| --- | --- | --- | --- |
+| Upset as favorite (lost) | 60 | 352 | 17% |
+| Giant-kill as underdog (won) | 51 | 136 | 38% |
+
+**Pool dominance** · *76% pool win rate, undefeated in nearly a third of pools*
+
+| Metric | Value |
+| --- | --- |
+| Pool win % | 76% |
+| Undefeated pools | 55/173 (32%) |
+| 5-0 pool wins | 162 |
+
+Plus a few one-liners from the same run:
+
+> - **Streaks:** longest win streak **26**; longest losing streak 9.
+> - **Expectation:** 981 wins vs 952.6 expected — **overperforming by ~28 bouts** (using
+>   fencingtracker's pre-bout win probabilities).
+> - **Seed:** finishes above seed in 40% of events.
+
+*(Opponents are shown as `Fencer NN` because the report was run with `--anonymize` — see below.)*
 
 ## Install
 
