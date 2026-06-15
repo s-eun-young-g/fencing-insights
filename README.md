@@ -1,29 +1,26 @@
 # fencestats
 
-Personalized fencing analytics — the **uncommon but useful** stats your results page
-never shows you, computed from your public bout history.
+Fencing analytics computed from your public bout history on
+[fencingtracker.com](https://fencingtracker.com). It reports stats a normal results page
+doesn't, including:
 
-Point it at any fencer's [fencingtracker.com](https://fencingtracker.com) profile and it
-answers questions like:
-
-- **Who have you fenced the most**, and what's your record against each of them?
-- Who's your **nemesis** and your **favorite victim**?
-- How often do you win **clutch** bouts (decided by a single touch / in overtime)?
-- Do you **over- or under-perform your seed**, and how often do you get **upset** in DEs
-  (lose to a lower seed) — or pull the upset yourself (**giant-killer** rate)?
-- **Where** (geographically) do you fence best and worst?
-- How **dominant** are your pools, what are your **win/loss streaks**, your **touch economy**,
-  and your performance split by **weapon / season / event tier**?
+- Who you've fenced most often and your record against each of them
+- Your worst and best matchups (nemesis and favorite victim)
+- Win rate in bouts decided by a single touch
+- How often you finish above or below your seed
+- Your DE upset rate, both suffered (lost as the higher seed) and inflicted (won as the lower seed)
+- Win rate by location
+- Pool win rate, win/loss streaks, touch differential, and splits by weapon, season, and event tier
 
 ## Showcase
 
-A real report for **Gabriel Guerra** (Metro Tacoma Fencing Club) across **1,468 career
-bouts** — generated with `fencestats analyze "Gabriel Guerra" --anonymize`. Full report:
+Example report for Gabriel Guerra (Metro Tacoma Fencing Club), 1,468 career bouts, generated
+with `fencestats analyze "Gabriel Guerra" --anonymize`. Full report:
 [`examples/gabriel-guerra.md`](examples/gabriel-guerra.md).
 
 ![Win rate by season](examples/win-rate-by-season.png)
 
-**Clutch — bouts decided by a single touch** · *63% (125–72), vs 74% overall*
+Bouts decided by a single touch:
 
 | Situation | Bouts | W-L | Win% |
 | --- | --- | --- | --- |
@@ -31,29 +28,17 @@ bouts** — generated with `fencestats analyze "Gabriel Guerra" --anonymize`. Fu
 | One-touch in pools | 156 | 102-54 | 65% |
 | One-touch in DEs | 41 | 23-18 | 56% |
 
-**Direct-elimination upsets** · *upset as a favorite only 17%; pulls the upset 38% as the underdog*
+Direct-elimination upsets:
 
 | Scenario | Count | Of | Rate |
 | --- | --- | --- | --- |
-| Upset as favorite (lost) | 60 | 352 | 17% |
-| Giant-kill as underdog (won) | 51 | 136 | 38% |
+| Lost as the higher seed | 60 | 352 | 17% |
+| Won as the lower seed | 51 | 136 | 38% |
 
-**Pool dominance** · *76% pool win rate, undefeated in nearly a third of pools*
+Pool record 743-237 (76%), undefeated in 55 of 173 pools (32%), longest win streak 26. Won 981
+bouts against 952.6 expected from pre-bout win probabilities. Finishes above seed in 40% of events.
 
-| Metric | Value |
-| --- | --- |
-| Pool win % | 76% |
-| Undefeated pools | 55/173 (32%) |
-| 5-0 pool wins | 162 |
-
-Plus a few one-liners from the same run:
-
-> - **Streaks:** longest win streak **26**; longest losing streak 9.
-> - **Expectation:** 981 wins vs 952.6 expected — **overperforming by ~28 bouts** (using
->   fencingtracker's pre-bout win probabilities).
-> - **Seed:** finishes above seed in 40% of events.
-
-*(Opponents are shown as `Fencer NN` because the report was run with `--anonymize` — see below.)*
+Opponents show as `Fencer NN` because the report was run with `--anonymize`.
 
 ## Install
 
@@ -79,36 +64,35 @@ fencestats analyze https://fencingtracker.com/p/100177925/Gabriel-Guerra/history
 export FENCESTATS_DEFAULT_ID=100177925
 fencestats analyze
 
-# Scout an opponent (their tendencies + your head-to-head + shared opponents):
+# Scout an opponent: their tendencies, your head-to-head, and shared opponents:
 fencestats scout "<opponent>" --me "<you>"
 
 # Compare two fencers side by side:
 fencestats compare "<a>" "<b>"
 
-# Filters, sharing & output:
+# Filters, sharing, and output:
 fencestats analyze "Gabriel Guerra" --weapon foil --since 2024-01-01
 fencestats analyze "Gabriel Guerra" --anonymize          # mask opponent names for sharing
 fencestats analyze "Gabriel Guerra" --format md  -o report.md
-fencestats analyze "Gabriel Guerra" --format html -o report.html   # needs the `charts` extra
+fencestats analyze "Gabriel Guerra" --format html -o report.html   # needs the charts extra
 fencestats analyze "Gabriel Guerra" --refresh            # bypass the local cache
 ```
 
 ## How it works
 
-fencestats fetches the fencer's `/history` page from fencingtracker (the largest open
-fencing database), parses every bout into a tidy table, and runs a registry of stat
-functions over it. Pages are cached in SQLite so repeat runs stay offline.
+fencestats fetches the fencer's `/history` page from fencingtracker, parses every bout into a
+table, and runs a set of stat functions over it. Pages are cached in SQLite so repeat runs work
+offline.
 
-**Data & etiquette.** All data comes from publicly accessible pages. fencingtracker's
-`robots.txt` is fully permissive; fencestats still uses a descriptive User-Agent, throttles
-to ~1 request/second, and caches aggressively. Geography is best-effort: tournament names
-are mapped to locations where possible and grouped by tournament otherwise. This project is
-not affiliated with fencingtracker, AskFRED, or USA Fencing.
+Data and etiquette: all data comes from publicly accessible pages. fencingtracker's `robots.txt`
+is fully permissive; fencestats still sends a descriptive User-Agent, throttles to about one
+request per second, and caches. Geography is best-effort: tournament names are mapped to
+locations where possible and grouped by tournament otherwise. Not affiliated with fencingtracker,
+AskFRED, or USA Fencing.
 
-**Privacy.** No third party's data is committed to this repo — the test fixture
-(`tests/fixtures/history_sample.html`) is fully synthetic (generated by
-`make_sample.py`), and the showcase report uses `--anonymize` so opponents appear only as
-`Fencer NN`. Use `--anonymize` whenever you share a report publicly.
+Privacy: no third party's data is committed to this repo. The test fixture
+(`tests/fixtures/history_sample.html`) is synthetic, generated by `make_sample.py`, and the
+showcase report uses `--anonymize`. Use `--anonymize` whenever you share a report publicly.
 
 ## Development
 
@@ -117,10 +101,9 @@ uv pip install -e ".[charts,dev]"
 pytest
 ```
 
-The architecture is a clean pipeline — `sources` → `parse` → `models.Bout[]` →
-`analytics` (a pandas DataFrame) → `report`. Every stat is a small function registered in
-`analytics/registry.py`, so adding one is a single function. A web UI can be layered on the
-same analytics functions later.
+The pipeline is sources, then parse, then `models.Bout` records, then analytics (a pandas
+DataFrame), then report. Each stat is one function registered in `analytics/registry.py`, so
+adding one is a single function.
 
 ## License
 
