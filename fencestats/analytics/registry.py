@@ -1,7 +1,7 @@
 """Stat registry: each stat is a function ``df -> StatResult``.
 
 Register with ``@stat("key", "Title")``. Reports iterate the registry, so adding a
-new stat is a single decorated function — no wiring elsewhere.
+new stat is a single decorated function, no wiring elsewhere.
 """
 
 from __future__ import annotations

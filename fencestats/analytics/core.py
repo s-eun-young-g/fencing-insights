@@ -1,8 +1,8 @@
 """Turn ``Bout`` objects into a tidy pandas DataFrame and provide shared filters.
 
 The DataFrame is the single interface every stat builds on (and the future web UI
-will reuse). Derived columns that nearly every stat needs — margin, season,
-one-touch flag — are added here once.
+will reuse). Derived columns that nearly every stat needs, margin, season,
+one-touch flag, are added here once.
 """
 
 from __future__ import annotations

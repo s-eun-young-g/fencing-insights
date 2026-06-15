@@ -1,12 +1,12 @@
-# Gabriel Guerra — fencestats
+# Gabriel Guerra, fencestats
 
 *1468 bouts*
 
-## Head-to-head — who you fence most
+## Head-to-head, who you fence most
 
 **You've fenced Fencer 108 the most: 30 bouts, 9-21 (30%).**
 
-| Opponent | Bouts | W-L | Win% | Touch ± | Last |
+| Opponent | Bouts | W-L | Win% | Touch +/- | Last |
 | --- | --- | --- | --- | --- | --- |
 | Fencer 108 | 30 | 9-21 | 30% | -47 | W 2025-07-03 |
 | Fencer 41 | 24 | 20-4 | 83% | +73 | W 2026-01-18 |
@@ -39,9 +39,9 @@
 | Favorite victim | Fencer 196 | 15 | 15-0 | 100% |
 | Closest rivalry | Fencer 399 | 6 | 3-3 | 50% |
 
-## Clutch — bouts decided by a single touch
+## Clutch, bouts decided by a single touch
 
-**In one-touch bouts you're 125-72 (63%) — vs 74% overall.**
+**In one-touch bouts you're 125-72 (63%), vs 74% overall.**
 
 | Situation | Bouts | W-L | Win% |
 | --- | --- | --- | --- |
@@ -49,11 +49,11 @@
 | One-touch in pools | 156 | 102-54 | 65% |
 | One-touch in DEs | 41 | 23-18 | 56% |
 
-## Geography — where you fence best & worst
+## Geography, where you fence best & worst
 
 **Best at Portland RJCC (100%); worst at SYC - Portland Super Youth Circuit (27%).**
 
-> Location data unavailable — grouped by tournament. Enable AskFRED enrichment for true geographic stats.
+> Location data unavailable, grouped by tournament. Enable AskFRED enrichment for true geographic stats.
 
 | Tournament | Bouts | W-L | Win% |
 | --- | --- | --- | --- |
@@ -73,7 +73,7 @@
 | Leon Auriol Open | 11 | 10-1 | 91% |
 | Western Washington Foil/Epee Challenge #1 | 11 | 10-1 | 91% |
 
-## Seed performance — do you beat your seed?
+## Seed performance, do you beat your seed?
 
 **You finish above your seed 40% of the time (avg -4.9 places vs seed across 173 events).**
 
@@ -126,14 +126,14 @@
 
 ## Expectation vs result
 
-**Across 1357 rated bouts you won 981 vs 952.6 expected — overperforming by 28.4.**
+**Across 1357 rated bouts you won 981 vs 952.6 expected, overperforming by 28.4.**
 
 | Bout | Opponent | Win chance | Result |
 | --- | --- | --- | --- |
 | Biggest upset win | Fencer 409 | 11% | Won |
 | Worst loss | Fencer 280 | 99% | Lost |
 
-## Splits — by weapon & season
+## Splits, by weapon & season
 
 **Best season: 2023-2024 (82%).**
 
@@ -149,7 +149,7 @@
 | Season: 2024-2025 | 205 | 159-46 | 78% |
 | Season: 2025-2026 | 121 | 90-31 | 74% |
 
-## Rust factor — layoff vs pool performance
+## Rust factor, layoff vs pool performance
 
 **After a short rest (≤2 weeks) your pool win% is 77% across 125 events.**
 

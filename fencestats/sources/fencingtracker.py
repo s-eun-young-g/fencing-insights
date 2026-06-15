@@ -94,7 +94,7 @@ class FencingTracker:
         """Look up fencers by name via fencingtracker's autocomplete endpoint.
 
         Returns a list of ``{"usfa_id": int, "name": "First-Last", "club": str}``.
-        Not cached — it's a cheap POST and results change as people register.
+        Not cached, it's a cheap POST and results change as people register.
         """
         self._throttle()
         resp = self._client.post(f"{BASE}/search", json={"query": query, "limit": limit})

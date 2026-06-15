@@ -7,7 +7,7 @@ honest:
 * A JSON map (``locations.json`` in the cache dir) the user can grow over time.
 * An optional, conservative online lookup against AskFRED's public tournament
   search (``--geo`` on the CLI). AskFRED markup changes occasionally, so misses are
-  expected and never fatal — unresolved tournaments just stay un-located and the
+  expected and never fatal, unresolved tournaments just stay un-located and the
   geography stat falls back to grouping by tournament.
 
 This is intentionally not a hard dependency of the core pipeline.

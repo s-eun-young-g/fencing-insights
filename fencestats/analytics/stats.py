@@ -23,7 +23,7 @@ MIN_GROUP_BOUTS = 4
 
 
 def _pct(num: float, denom: float) -> str:
-    return f"{100 * num / denom:.0f}%" if denom else "—"
+    return f"{100 * num / denom:.0f}%" if denom else "-"
 
 
 def _wl(df: pd.DataFrame) -> tuple[int, int]:
@@ -39,14 +39,14 @@ def _record(df: pd.DataFrame) -> str:
 # --------------------------------------------------------------------------
 # 1. Head-to-head ledger
 # --------------------------------------------------------------------------
-@stat("h2h", "Head-to-head — who you fence most")
+@stat("h2h", "Head-to-head, who you fence most")
 def head_to_head(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     if df.empty:
         return None
     res = StatResult(
         key="h2h",
-        title="Head-to-head — who you fence most",
-        columns=["Opponent", "Bouts", "W-L", "Win%", "Touch ±", "Last"],
+        title="Head-to-head, who you fence most",
+        columns=["Opponent", "Bouts", "W-L", "Win%", "Touch +/-", "Last"],
     )
     grouped = df.groupby("opponent_name", dropna=False)
     table = []
@@ -102,15 +102,15 @@ def rivals(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
 
 
 # --------------------------------------------------------------------------
-# 3. Clutch — bouts decided by a single touch
+# 3. Clutch, bouts decided by a single touch
 # --------------------------------------------------------------------------
-@stat("clutch", "Clutch — one-touch bouts")
+@stat("clutch", "Clutch, one-touch bouts")
 def clutch(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     scored = df.dropna(subset=["margin"])
     if scored.empty:
         return None
     one = scored[scored["one_touch"]]
-    res = StatResult(key="clutch", title="Clutch — bouts decided by a single touch",
+    res = StatResult(key="clutch", title="Clutch, bouts decided by a single touch",
                      columns=["Situation", "Bouts", "W-L", "Win%"])
     if one.empty:
         res.headline = "No one-touch bouts on record."
@@ -118,7 +118,7 @@ def clutch(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     w, l = _wl(one)
     overall = scored["win"].mean()
     res.headline = (
-        f"In one-touch bouts you're {w}-{l} ({_pct(w, w + l)}) — "
+        f"In one-touch bouts you're {w}-{l} ({_pct(w, w + l)}), "
         f"vs {overall * 100:.0f}% overall."
     )
     for label, sub in (
@@ -135,7 +135,7 @@ def clutch(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
 # --------------------------------------------------------------------------
 # 4. Geography (best-effort)
 # --------------------------------------------------------------------------
-@stat("geography", "Geography — where you fence best & worst")
+@stat("geography", "Geography, where you fence best & worst")
 def geography(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     if df.empty:
         return None
@@ -143,12 +143,12 @@ def geography(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     key = "location" if has_loc else "tournament"
     res = StatResult(
         key="geography",
-        title="Geography — where you fence best & worst",
+        title="Geography, where you fence best & worst",
         columns=[("Location" if has_loc else "Tournament"), "Bouts", "W-L", "Win%"],
     )
     if not has_loc:
         res.notes.append(
-            "Location data unavailable — grouped by tournament. "
+            "Location data unavailable, grouped by tournament. "
             "Enable AskFRED enrichment for true geographic stats."
         )
     rows = []
@@ -190,11 +190,11 @@ def _events(df: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------
 # 5. Seed performance
 # --------------------------------------------------------------------------
-@stat("seeding", "Seed performance — over vs under")
+@stat("seeding", "Seed performance, over vs under")
 def seeding(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     ev = _events(df)
     ev = ev.dropna(subset=["event_seed", "event_place"])
-    res = StatResult(key="seeding", title="Seed performance — do you beat your seed?",
+    res = StatResult(key="seeding", title="Seed performance, do you beat your seed?",
                      columns=["Outcome", "Events", "Share"])
     if ev.empty:
         res.headline = "No events with both a seed and a final place on record."
@@ -219,9 +219,9 @@ def seeding(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
 
 
 # --------------------------------------------------------------------------
-# 6. DE upsets — suffered and inflicted
+# 6. DE upsets, suffered and inflicted
 # --------------------------------------------------------------------------
-@stat("upsets", "DE upsets — suffered & giant-kills")
+@stat("upsets", "DE upsets, suffered & giant-kills")
 def upsets(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     de = df[df["is_de"]].dropna(subset=["opponent_seed", "event_seed"])
     res = StatResult(key="upsets", title="Direct-elimination upsets",
@@ -374,7 +374,7 @@ def expectation(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     verb = "over" if actual >= expected else "under"
     res.headline = (
         f"Across {len(e)} rated bouts you won {int(actual)} vs {expected:.1f} "
-        f"expected — {verb}performing by {abs(actual - expected):.1f}."
+        f"expected, {verb}performing by {abs(actual - expected):.1f}."
     )
     # biggest upset win (won at lowest chance) and worst loss (lost at highest chance)
     wins = e[e["win"] == 1]
@@ -391,13 +391,13 @@ def expectation(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
 
 
 # --------------------------------------------------------------------------
-# 11. Splits — weapon & season
+# 11. Splits, weapon & season
 # --------------------------------------------------------------------------
-@stat("splits", "Splits — by weapon & season")
+@stat("splits", "Splits, by weapon & season")
 def splits(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     if df.empty:
         return None
-    res = StatResult(key="splits", title="Splits — by weapon & season",
+    res = StatResult(key="splits", title="Splits, by weapon & season",
                      columns=["Split", "Bouts", "W-L", "Win%"])
     parts = []
     for wpn, sub in df.groupby("weapon", dropna=True):
@@ -418,9 +418,9 @@ def splits(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
 
 
 # --------------------------------------------------------------------------
-# 12. Rust factor — performance vs time since last event
+# 12. Rust factor, performance vs time since last event
 # --------------------------------------------------------------------------
-@stat("rust", "Rust factor — layoff vs results")
+@stat("rust", "Rust factor, layoff vs results")
 def rust(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
     ev = _events(df).dropna(subset=["date"]).sort_values("date")
     if len(ev) < 4:
@@ -437,7 +437,7 @@ def rust(df: pd.DataFrame, ctx: dict) -> Optional[StatResult]:
         return None
     buckets = [(-1, 14, "≤2 weeks"), (14, 45, "2-6 weeks"),
                (45, 120, "6-17 weeks"), (120, 10_000, ">17 weeks")]
-    res = StatResult(key="rust", title="Rust factor — layoff vs pool performance",
+    res = StatResult(key="rust", title="Rust factor, layoff vs pool performance",
                      columns=["Layoff since last event", "Events", "Avg pool win%"])
     rows = []
     for lo, hi, label in buckets:

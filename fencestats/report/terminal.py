@@ -23,7 +23,7 @@ def render_terminal(title: str, subtitle: str, results: list[StatResult],
         if res.headline:
             console.print(Text(res.headline, style="bold"))
         for note in res.notes:
-            console.print(Text(f"· {note}", style="dim italic"))
+            console.print(Text(f", {note}", style="dim italic"))
         if res.has_table:
             table = Table(show_header=True, header_style="bold magenta",
                           box=None, pad_edge=False)

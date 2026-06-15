@@ -39,7 +39,7 @@ def _resolve_target(target: Optional[str]) -> str:
 
 
 def _load(target: str, refresh: bool, offline: bool, geo: bool) -> Loaded:
-    with console.status(f"Fetching {target}…"):
+    with console.status(f"Fetching {target}..."):
         return load_fencer(target, refresh=refresh, offline=offline, geo=geo)
 
 
@@ -93,8 +93,8 @@ def analyze(
     if anon:
         df = anonymize(df)
     results = run_all(df)
-    subtitle = f"{len(df)} bouts" + (f" · {weapon}" if weapon else "")
-    _emit(f"{loaded.fencer.name} — fencestats", subtitle, results, fmt, output, df)
+    subtitle = f"{len(df)} bouts" + (f", {weapon}" if weapon else "")
+    _emit(f"{loaded.fencer.name}, fencestats", subtitle, results, fmt, output, df)
 
 
 @app.command()
@@ -133,8 +133,8 @@ def scout(
             t.add_column(c)
         for _, b in h2h.sort_values("date").iterrows():
             score = (f"{int(b['touches_for'])}:{int(b['touches_against'])}"
-                     if b["touches_for"] == b["touches_for"] else "—")
-            t.add_row(str(b["date"].date()) if b["date"] == b["date"] else "—",
+                     if b["touches_for"] == b["touches_for"] else "-")
+            t.add_row(str(b["date"].date()) if b["date"] == b["date"] else "-",
                       b["round_type"], score, "W" if b["win"] else "L")
         console.print(t)
 
@@ -186,7 +186,7 @@ def search(query: str = typer.Argument(..., help="Fencer name to look up")):
     for c in ("Name", "Club", "id"):
         t.add_column(c)
     for m in matches:
-        t.add_row(m["name"].replace("-", " "), m.get("club") or "—", str(m["usfa_id"]))
+        t.add_row(m["name"].replace("-", " "), m.get("club") or "-", str(m["usfa_id"]))
     console.print(t)
 
 
@@ -209,7 +209,7 @@ def compare(
         one = scored[scored["one_touch"]]
 
         def pct(sub):
-            return f"{sub['win'].mean() * 100:.0f}%" if len(sub) else "—"
+            return f"{sub['win'].mean() * 100:.0f}%" if len(sub) else "-"
 
         return {
             "Total bouts": str(len(df)),
@@ -218,7 +218,7 @@ def compare(
             "DE win%": pct(de),
             "Clutch (1-touch) win%": pct(one),
             "Avg touch diff": (f"{(scored['touches_for'] - scored['touches_against']).mean():+.1f}"
-                               if len(scored) else "—"),
+                               if len(scored) else "-"),
         }
 
     ma, mb = metrics(a), metrics(b)

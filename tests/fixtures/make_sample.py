@@ -1,6 +1,6 @@
 """Generate a synthetic fencingtracker-style history page for tests.
 
-The committed ``history_sample.html`` contains **no real fencers** — every name,
+The committed ``history_sample.html`` contains **no real fencers**, every name,
 club, and id here is invented. The markup faithfully mirrors a real fencingtracker
 ``/history`` page (verified by reverse-engineering live pages) so the parser tests
 are still meaningful. Re-generate with:
